@@ -1,0 +1,31 @@
+# ─── .NET build output ───────────────────────────────────────────────────────
+bin/
+obj/
+# Publish output
+publish/
+[Pp]ublish/
+# CI staging directory
+dist/
+
+# ─── Visual Studio / Rider ───────────────────────────────────────────────────
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.vbproj.user
+
+# ─── Build / restore artifacts ───────────────────────────────────────────────
+project.assets.json
+*.nuget.props
+*.nuget.targets
+*.binlog
+
+# ─── OS / editor cruft ───────────────────────────────────────────────────────
+*~
+*.bak
+*.orig
+.DS_Store
+Thumbs.db
+
+# Kept on purpose: *.vbproj *.vb *.resx *.lang

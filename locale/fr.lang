@@ -1,0 +1,99 @@
+; ─────────────────────────────────────────────────────────────────────────────
+;  Fichier de langue française — Modèle i18n VB.NET
+;
+;  Format INI. Les clés sont en anglais et restent identiques dans tous les
+;  fichiers .lang ; seules les valeurs sont traduites.
+;     &        accélérateur Alt (ex. &Fichier -> Alt+F ; && affiche un & littéral)
+;     {0} {1}  marqueurs String.Format (conserver le même ordre que l'anglais)
+;     %        un signe pourcent littéral (pas d'échappement nécessaire)
+; ─────────────────────────────────────────────────────────────────────────────
+
+[Language]
+Name=French - Français
+Code=fr
+Author=Nicolas DEOUX (NDXDev@gmail.com)
+
+[Menu]
+; Menu Fichier
+File=&Fichier
+FileOpen=&Ouvrir un fichier...
+FileRecent=Fichiers &récents
+ClearRecentFiles=Effacer les fichiers récents
+NoRecentFiles=(Aucun fichier récent)
+FileExit=&Quitter
+; Menu Édition
+Edit=&Édition
+EditCut=Co&uper
+EditCopy=&Copier
+EditPaste=Co&ller
+EditSelectAll=Tout &sélectionner
+; Menu Options
+Options=&Options
+OptionsLanguage=&Langue
+OptionsPreferences=&Préférences...
+; Menu Aide
+Help=&Aide
+HelpAbout=À &propos
+
+[Dialog]
+ConfirmTitle=Confirmation
+ConfirmClear=Voulez-vous vraiment effacer la liste des fichiers récents ?
+ConfirmReset=Réinitialiser le champ du nom ?
+ConfirmExit=Voulez-vous vraiment quitter ?
+WelcomeTitle=Bienvenue
+Welcome=Bienvenue, {0} !
+DefaultName=tout le monde
+OpenFileTitle=Ouvrir un fichier
+OpenFileFilter=Tous les fichiers (*.*)|*.*|Fichiers texte (*.txt)|*.txt
+
+[Status]
+Ready=Prêt
+FileOpened=Fichier ouvert : {0}
+RecentCleared=Fichiers récents effacés
+LanguageChanged=Langue changée
+
+[Message]
+ProgressFormat=Progression : {0} %
+SummaryFormat=Bonjour {0} — {1} caractère(s), {2} % effectué
+
+[Label]
+AppTitle=Modèle i18n VB.NET
+Title=Modèle i18n VB.NET
+Intro=Un modèle réutilisable pour des applications de bureau multilingues conçues avec VB.NET et WinForms. Tout le texte ci-dessous est traduit via les fichiers .lang.
+Name=Votre nom :
+NameHint=Saisissez votre nom ici
+Progress=Déplacez le curseur pour voir un pourcentage formaté :
+
+[Button]
+Open=Ouvrir
+Options=Options
+About=À propos
+Greet=Saluer
+Confirm=Réinitialiser...
+OK=OK
+Cancel=Annuler
+Apply=Appliquer
+Close=Fermer
+Yes=Oui
+No=Non
+
+[Tooltip]
+Open=Ouvrir un fichier
+Options=Ouvrir la boîte de dialogue des options
+About=À propos de cette application
+Greet=Afficher un message de bienvenue personnalisé
+Name=Saisissez le nom utilisé dans le message
+
+[Options]
+Title=Options
+LanguageGroup=Langue
+Language=Langue :
+Hint=Les changements s'appliquent immédiatement — aucun redémarrage requis.
+
+[About]
+Title=À propos
+AppName=Modèle i18n VB.NET
+Version=Version
+Description=Un modèle réutilisable pour des applications de bureau multilingues en VB.NET / WinForms.
+Author=Auteur
+License=Licence

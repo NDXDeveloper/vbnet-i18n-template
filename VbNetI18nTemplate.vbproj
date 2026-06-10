@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       VB.NET i18n Template — Windows-only WinForms desktop app (.NET 8).
+
+       The localization engine is home-grown (src/LocaleManager.vb): it reads
+       .lang (INI) files at runtime. We deliberately do NOT use .NET satellite
+       assemblies / .resx-based localization / ResourceManager for UI strings.
+       (Forms keep a normal *layout* .resx, but every visible string goes
+       through the Locale.* API.)
+       ═══════════════════════════════════════════════════════════════════════ -->
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>VbNetI18nTemplate</RootNamespace>
+    <AssemblyName>VbNetI18nTemplate</AssemblyName>
+
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Custom entry point (Program.Main) instead of the VB application
+         framework's auto-generated startup form. -->
+    <MyType>WindowsFormsWithCustomSubMain</MyType>
+    <StartupObject>VbNetI18nTemplate.Program</StartupObject>
+
+    <!-- Strictness -->
+    <OptionStrict>On</OptionStrict>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionInfer>On</OptionInfer>
+    <OptionCompare>Binary</OptionCompare>
+    <Nullable>enable</Nullable>
+
+    <!-- Feeds the generated ApplicationConfiguration.Initialize() called in Program.vb -->
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <ApplicationUseCompatibleTextRendering>false</ApplicationUseCompatibleTextRendering>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <!-- Ship the .lang files next to the executable so LocaleManager finds them in
+       bin\<Config>\net8.0-windows\locale\. They are auto-included as None items
+       by the SDK; we only add CopyToOutputDirectory via Update (Include would
+       duplicate the item and fail the build). -->
+  <ItemGroup>
+    <None Update="locale\*.lang">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <!-- Designer / resx nesting and naming conventions (cosmetic in Solution
+       Explorer; keeps the WinForms designer associations explicit). -->
+  <ItemGroup>
+    <Compile Update="src\MainForm.Designer.vb">
+      <DependentUpon>MainForm.vb</DependentUpon>
+    </Compile>
+    <Compile Update="src\OptionsForm.Designer.vb">
+      <DependentUpon>OptionsForm.vb</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="src\MainForm.resx">
+      <DependentUpon>MainForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="src\OptionsForm.resx">
+      <DependentUpon>OptionsForm.vb</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

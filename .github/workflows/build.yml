@@ -1,0 +1,57 @@
+name: Build
+
+# Builds the template on Windows (the only supported target — net8.0-windows /
+# WinForms), checks that every .lang file is in sync, then publishes a runnable
+# artifact (executable + the locale/ folder next to it).
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+# Least-privilege token. Declaring `permissions:` sets every UNLISTED scope to
+# `none`, so we must list everything the job needs. Since Jan 2026 the artifact
+# metadata APIs use the new fine-grained `artifact-metadata` scope (the old
+# `contents`-based path was deprecated on 2026-02-03), so uploading an artifact
+# requires it explicitly.
+permissions:
+  contents: read            # actions/checkout reads the repository
+  artifact-metadata: write  # actions/upload-artifact creates the artifact record
+
+jobs:
+  build:
+    name: Build on windows-latest
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore VbNetI18nTemplate.vbproj
+
+      - name: Build (Release)
+        run: dotnet build VbNetI18nTemplate.vbproj -c Release --no-restore
+
+      - name: Check that all .lang files share the same keys
+        shell: pwsh
+        run: ./scripts/check-keys.ps1
+
+      # Publishes a self-contained-by-framework build. The .lang files are marked
+      # CopyToOutputDirectory in the .vbproj, so they land in publish/locale/ and
+      # the result is runnable as-is.
+      - name: Publish
+        run: dotnet publish VbNetI18nTemplate.vbproj -c Release -o publish
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: VbNetI18nTemplate-Windows
+          path: publish/
+          if-no-files-found: error
