@@ -1,0 +1,99 @@
+; ─────────────────────────────────────────────────────────────────────────────
+;  Hungarian language file — VB.NET i18n Template
+;
+;  INI format. Keys are in English and stay identical across every .lang file;
+;  only the values are translated.
+;     &        Alt accelerator (e.g. &File -> Alt+F; && prints a literal &)
+;     {0} {1}  String.Format placeholders (keep the same order in every language)
+;     %        a literal percent sign (no escaping needed)
+; ─────────────────────────────────────────────────────────────────────────────
+
+[Language]
+Name=Hungarian - Magyar
+Code=hu
+Author=Attila Fabian (github.com/attilafabian)
+
+[Menu]
+; File menu
+File=&Fájl
+FileOpen=&Megnyitás...
+FileRecent=&Legutóbbi fájlok
+ClearRecentFiles=Legutóbbi fájlok törlése
+NoRecentFiles=(Nincsenek legutóbbi fájlok)
+FileExit=&Kilépés
+; Edit menu
+Edit=&Szerkesztés
+EditCut=Ki&vágás
+EditCopy=&Másolás
+EditPaste=&Beillesztés
+EditSelectAll=Összes kijelölése
+; Options menu
+Options=&Beállítások
+OptionsLanguage=&Nyelv
+OptionsPreferences=&Preferenciák...
+; Help menu
+Help=&Súgó
+HelpAbout=&Névjegy
+
+[Dialog]
+ConfirmTitle=Megerősítés
+ConfirmClear=Tényleg törölni szeretné a legutóbbi fájlok listáját?
+ConfirmReset=Visszaállítja a név mezőt?
+ConfirmExit=Biztosan kilép?
+WelcomeTitle=Üdvözöljük
+Welcome=Üdvözlünk, {0}!
+DefaultName=Világ
+OpenFileTitle=Fájl megnyitása
+OpenFileFilter=Minden fájl (*.*)|*.*|Szövegfájlok (*.txt)|*.txt
+
+[Status]
+Ready=Kész
+FileOpened=Fájl megnyitva: {0}
+RecentCleared=Legutóbbi fájlok törölve
+LanguageChanged=A nyelv megváltozott
+
+[Message]
+ProgressFormat=Előrehaladás: {0} %
+SummaryFormat=Szia {0} — {1} karakter, {2} % kész
+
+[Label]
+AppTitle=VB.NET i18n sablon
+Title=VB.NET i18n sablon
+Intro=Újrahasználható sablon többnyelvű asztali alkalmazásokhoz, VB.NET és WinForms használatával. Az alábbi összes szöveg a .lang fájlokon keresztül van lefordítva.
+Name=A neve:
+NameHint=Írja be a nevét ide
+Progress=Mozdítsa a csúszkát a formázott százalék megtekintéséhez:
+
+[Button]
+Open=Megnyitás
+Options=Beállítások
+About=Névjegy
+Greet=Köszöntés
+Confirm=Megerősítés...
+OK=OK
+Cancel=Mégse
+Apply=Alkalmaz
+Close=Bezárás
+Yes=Igen
+No=Nem
+
+[Tooltip]
+Open=Fájl megnyitása
+Options=Megnyitja a beállítások párbeszédablakát
+About=Az alkalmazásról
+Greet=Személyre szabott üdvözlő üzenet megjelenítése
+Name=Adja meg a köszöntéshez használt nevet
+
+[Options]
+Title=Beállítások
+LanguageGroup=Nyelv
+Language=Nyelv:
+Hint=A változtatások azonnal érvényesülnek — nincs szükség újraindításra.
+
+[About]
+Title=Névjegy
+AppName=VB.NET i18n sablon
+Version=Verzió
+Description=Újrahasználható sablon többnyelvű VB.NET / WinForms asztali alkalmazásokhoz.
+Author=Szerző
+License=Licenc
